@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ষষ্ঠ শ্রেণি: আইসিটি ক্লাস টেস্ট</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Embedded CSS */
+        body {
+            font-family: 'Tiro Bangla', serif;
+            background-color: #0c1427;
+            background-image: linear-gradient(160deg, #0c1427 0%, #1a2a6c 100%);
+            color: #e0e7ff;
+            line-height: 1.8; /* লেখা স্পষ্ট করার জন্য লাইন-হাইট সমন্বয় করা হয়েছে */
+        }
+        h1, h2, h3, p, button, input, span {
+            line-height: 1.7; /* লেখা কেটে যাওয়া রোধ করার জন্য লাইন-হাইট যোগ করা হয়েছে */
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .option-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e7ff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 0.75rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        .option-button:hover:not(.selected):not(.disabled) {
+            background-color: rgba(0, 255, 255, 0.2);
+            border-color: rgba(0, 255, 255, 0.7);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        .option-button.correct {
+            background-color: #10B981 !important;
+            color: white !important;
+            border-color: #10B981 !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+        .option-button.incorrect {
+            background-color: #EF4444 !important;
+            color: white !important;
+            border-color: #EF4444 !important;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+        .option-button.disabled { cursor: not-allowed; opacity: 0.6; }
+        .action-button {
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+        .action-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.5);
+        }
+        .action-button:disabled { background: #555; cursor: not-allowed; box-shadow: none; }
+        .hidden { display: none; }
+        #dark-mode-toggle { display: none; }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex; justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-content {
+            background: rgba(12, 20, 39, 0.9);
+            padding: 2rem; border-radius: 1rem; text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            max-width: 400px; width: 90%; color: #e0e7ff;
+        }
+        .modal-content h3 { font-size: 1.8rem; font-weight: bold; margin-bottom: 1rem; color: #EF4444; }
+        #progress-container { width: 100%; background-color: rgba(255, 255, 255, 0.1); border-radius: 9999px; }
+        #progress-bar {
+            height: 12px; background: linear-gradient(90deg, #3a7bd5 0%, #00d2ff 100%);
+            border-radius: 9999px; transition: width 0.1s linear, background-color 0.5s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container max-w-4xl mx-auto p-4 md:p-8">
+        <header class="text-center mb-12">
+            <!-- Logo -->
+            <img src="https://i.postimg.cc/J4SJrFNp/school-logo-1.png" alt="স্কুলের লোগো" class="mx-auto mb-4 w-24 h-24 md:w-32 md:h-32">
+            
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 py-2">আইসিটি ক্লাস টেস্ট</h1>
+            <p class="text-2xl mt-2 text-cyan-300">ষষ্ঠ শ্রেণি</p>
+            <p class="text-xl mt-1 text-blue-300">অধ্যায় ১: তথ্য ও যোগাযোগ প্রযুক্তির পরিচিতি</p>
+        </header>
+
+        <!-- লগইন সেকশন -->
+        <div id="login-section" class="card max-w-md mx-auto">
+            <h2 class="text-2xl font-bold mb-6 text-center text-cyan-400">ক্লাস টেস্টে লগইন করো</h2>
+            <input type="text" id="student-roll" class="w-full text-center p-3 border border-cyan-400/30 bg-white/5 rounded-lg mb-4 focus:ring-2 focus:ring-cyan-400 focus:outline-none" placeholder="তোমার রোল নম্বর লেখো" required>
+            <input type="password" id="pin-input" class="w-full text-center p-3 border border-cyan-400/30 bg-white/5 rounded-lg mb-4 focus:ring-2 focus:ring-cyan-400 focus:outline-none" placeholder="তোমার গোপন পিন লেখো" required>
+            <button id="login-button" class="action-button">ক্লাস টেস্ট শুরু করো</button>
+            <p id="error-message" class="text-red-400 mt-4 hidden text-center"></p>
+        </div>
+
+        <!-- ক্লাস টেস্ট সেকশন -->
+        <div id="quiz-section" class="card hidden">
+            <div class="flex justify-between items-center mb-2 flex-wrap">
+                <p class="text-lg font-semibold">স্কোর: <span id="current-score">0</span></p>
+                <p class="text-lg font-semibold text-cyan-400">প্রশ্ন <span id="question-number">1</span> / <span id="total-questions">0</span></p>
+            </div>
+            <div class="flex justify-between items-center mb-4">
+                <div id="progress-container" class="w-full">
+                    <div id="progress-bar" style="width: 100%;"></div>
+                </div>
+                <span id="timer" class="font-bold text-lg ml-4 text-red-400"></span>
+            </div>
+            <h2 id="question-text" class="text-2xl font-bold mb-6 text-blue-300">প্রশ্ন এখানে থাকবে?</h2>
+            <div id="options-container" class="grid grid-cols-1 gap-3"></div>
+            <p id="feedback" class="text-center font-bold mt-4 hidden"></p>
+        </div>
+
+        <!-- ফলাফল সেকশন -->
+        <div id="result-section" class="card hidden text-center">
+            <h2 class="text-3xl font-bold mb-6 text-cyan-400">ক্লাস টেস্ট শেষ!</h2>
+            <div class="bg-white/5 p-4 rounded-lg mb-6 text-left border border-cyan-400/20">
+                <h3 class="font-bold text-lg mb-2 text-cyan-400">অংশগ্রহণকারীর তথ্য:</h3>
+                <p><strong>নাম:</strong> <span id="participant-name"></span></p>
+                <p><strong>রোল:</strong> <span id="participant-roll"></span></p>
+            </div>
+            <p class="text-2xl font-bold mb-4 text-blue-300">তোমার ফাইনাল স্কোর: <span id="final-score">0</span> / <span id="final-total">0</span></p>
+            <p id="result-message" class="text-lg mb-8"></p>
+            <p id="submission-status" class="font-bold"></p>
+            <button id="toggle-review-button" class="action-button mt-4" style="background: linear-gradient(90deg, #10B981 0%, #2dd4bf 100%);">উত্তর পর্যালোচনা করুন</button>
+        </div>
+
+        <!-- উত্তর পর্যালোচনা সেকশন -->
+        <div id="answer-review-section" class="hidden mt-8 text-left">
+            <h3 class="text-2xl font-bold text-center mb-4 text-cyan-400">প্রশ্নাবলীর বিস্তারিত পর্যালোচনা</h3>
+            <div id="review-container"></div>
+        </div>
+    </div>
+    
+    <!-- ট্যাব সুইচ ওয়ার্নিং মডেল -->
+    <div id="tab-switch-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>সতর্কতা!</h3>
+            <p>তুমি ক্লাস টেস্ট চলাকালীন অন্য ট্যাবে চলে গিয়েছিলে। তোমার পরীক্ষাটি বাতিল করা হয়েছে।</p>
+            <button onclick="window.location.reload()">পেজটি রিলোড করো</button>
+        </div>
+    </div>
+
+    <footer class="text-center mt-16 pt-8 border-t border-cyan-400/20">
+        <nav class="mb-4">
+            <ul class="flex flex-wrap justify-center gap-4 text-lg">
+                <li><a href="#" class="text-blue-300 hover:text-cyan-400 transition-colors duration-200">হোম</a></li>
+                <li><a href="#" class="text-blue-300 hover:text-cyan-400 transition-colors duration-200">বিজ্ঞান অলিম্পিয়াড</a></li>
+                <li><a href="#" class="text-blue-300 hover:text-cyan-400 transition-colors duration-200">ওয়েব ডেভেলপমেন্ট</a></li>
+            </ul>
+        </nav>
+        <p class="text-blue-200">ওমর কিন্ডারগার্টেন স্কুল এন্ড ওমর গার্টেন একাডেমি, জয়পুরহাট।</p>
+        <p class="text-sm text-blue-400 mt-2">সর্বস্বত্ব সংরক্ষিত © ২০২৫ | ALPCG | Fahad Bin Mamun</p>
+    </footer>
+
+    <script>
+        // Embedded JavaScript
+        // =========================================================================
+        // ======================= আপনার পরিবর্তনের জায়গা ==========================
+        // =========================================================================
+
+        // ১. আপনার Apps Script URL টি এখানে পেস্ট করুন
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzf_BVbC2bf47vd9Mizs39MFFUM5KcqfRKbakbf-lrZIfu39tp9pHURm95QUDJYlBCZ/exec'; // <-- এই '' এর ভেতরে আপনার নতুন URL টি দিন
+
+        // ২. আপনার নতুন প্রশ্নগুলো এখানে যোগ করুন
+        const allQuestions = [
+            {
+                question: "বিদ্যুতের ভোল্টেজ কত হলে আমরা তা অনুভব করতে পারি?",
+                options: ["২০ ভোল্ট", "৪০ ভোল্ট", "৫০ ভোল্ট", "৩০ ভোল্ট"],
+                answer: "৫০ ভোল্ট",
+                explanation: "মানুষের শরীর সাধারণত ৫০ ভোল্টের বেশি বিদ্যুৎ প্রবাহ অনুভব করতে পারে, যা বিপজ্জনক হওয়ার সম্ভাবনা থাকে।"
+            },
+            {
+                question: "বাংলাদেশের বিদ্যুৎপ্রবাহ কত ভোল্ট?",
+                options: ["১১০ ভোল্ট", "২২০ ভোল্ট", "৩০০ ভোল্ট", "২৪০ ভোল্ট"],
+                answer: "২২০ ভোল্ট",
+                explanation: "বাংলাদেশে বাসা-বাড়ি এবং সাধারণ ব্যবহারের জন্য স্ট্যান্ডার্ড ভোল্টেজ হলো ২২০ ভোল্ট।"
+            },
+            {
+                question: "বিদ্যুতায়িত হলে কী হয়?",
+                options: ["চোখ বন্ধ হয়ে যায়", "শরীর ঠান্ডা হয়ে যায়", "হাত-পা নড়াচড়া বন্ধ হয়ে যায়", "নাক দিয়ে রক্ত পড়ে"],
+                answer: "হাত-পা নড়াচড়া বন্ধ হয়ে যায়",
+                explanation: "বিদ্যুৎস্পৃষ্ট হলে এটি মস্তিষ্কের স্বাভাবিক বৈদ্যুতিক সংকেতকে বাধাগ্রস্ত করে, ফলে শরীরের মাংসপেশি নিয়ন্ত্রণহীন হয়ে পড়ে ও নড়াচড়া বন্ধ হয়ে যায়।"
+            },
+            {
+                question: "মস্তিষ্ক কী ধরনের সংকেত পাঠায়?",
+                options: ["রক্ত", "পানি", "বৈদ্যুতিক", "শব্দ"],
+                answer: "বৈদ্যুতিক",
+                explanation: "মস্তিষ্ক স্নায়ুতন্ত্রের মাধ্যমে অত্যন্ত স্বল্প ভোল্টেজের বৈদ্যুতিক সংকেত পাঠিয়ে শরীরের বিভিন্ন অঙ্গপ্রত্যঙ্গকে কাজ করার নির্দেশ দেয়।"
+            },
+            {
+                question: "বিদ্যুতের তার ছেঁড়া থাকলে কী করা উচিত?",
+                options: ["স্পর্শ করা", "গরম করা", "প্লাগে ঢোকানো", "না ছোঁয়া ও শিক্ষককে জানানো"],
+                answer: "না ছোঁয়া ও শিক্ষককে জানানো",
+                explanation: "ছেঁড়া তারে বিদ্যুৎ প্রবাহ চালু থাকতে পারে, যা স্পর্শ করলে মারাত্মক দুর্ঘটনা ঘটতে পারে। তাই নিজে না ছুঁয়ে কোনো অভিজ্ঞ ব্যক্তিকে বা শিক্ষককে জানানোই সবচেয়ে নিরাপদ।"
+            },
+            {
+                question: "কম্পিউটার ব্যবহারের সময় কোন বিষয়টি খেয়াল রাখতে হয়?",
+                options: ["কী-বোর্ডের রঙ", "মনিটরের আকৃতি", "বাতাস চলাচলের পথ বন্ধ না করা", "মাউসের তার কেটে ফেলা"],
+                answer: "বাতাস চলাচলের পথ বন্ধ না করা",
+                explanation: "কম্পিউটারের ভেতরের যন্ত্রাংশ, বিশেষ করে প্রসেসর, কাজ করার সময় গরম হয়। বাতাস চলাচলের পথ খোলা রাখলে সেই গরম हवा বের হয়ে যেতে পারে।"
+            },
+            {
+                question: "প্রসেসর কেন গরম হয়?",
+                options: ["কম আলোতে", "বেশি শব্দে", "বেশি হিসাব-নিকাশ করে", "কম RAM-এ"],
+                answer: "বেশি হিসাব-নিকাশ করে",
+                explanation: "প্রসেসর কম্পিউটারের মস্তিষ্কের মতো, যা কোটি কোটি হিসাব-নিকাশ করে। এই বিপুল পরিমাণ কাজ করার জন্য যে শক্তি খরচ হয়, তার একটি অংশ তাপ হিসেবে নির্গত হয়।"
+            },
+            {
+                question: "কম্পিউটারের তাপ নিয়ন্ত্রণে কী থাকে?",
+                options: ["হিটার", "কুলার", "ফ্যান", "ইনভার্টার"],
+                answer: "ফ্যান",
+                explanation: "কম্পিউটারের ভেতরের গরম বাতাস বের করে দিয়ে এবং ঠান্ডা বাতাস প্রবেশ করিয়ে যন্ত্রাংশগুলোকে স্বাভাবিক তাপমাত্রায় রাখার জন্য কুলিং ফ্যান ব্যবহার করা হয়।"
+            },
+            {
+                question: "সকেট কী?",
+                options: ["বাতাস চলাচলের পথ", "বৈদ্যুতিক সংযোগ স্থাপনকারী গর্ত", "পানির কল", "রঙের বোতাম"],
+                answer: "বৈদ্যুতিক সংযোগ স্থাপনকারী গর্ত",
+                explanation: "সকেট হলো দেয়ালে বা মাল্টিপ্লাগে থাকা একটি পয়েন্ট, যেখানে বৈদ্যুতিক যন্ত্রের প্লাগ ঢুকিয়ে বিদ্যুৎ সংযোগ দেওয়া হয়।"
+            },
+            {
+                question: "কম্পিউটারের কোন অংশ সবচেয়ে বেশি গরম হয়?",
+                options: ["মনিটর", "RAM", "প্রসেসর", "স্ক্যানার"],
+                answer: "প্রসেসর",
+                explanation: "প্রসেসর কম্পিউটারের সবচেয়ে জটিল ও প্রধান কাজগুলো করে, তাই এটি অন্য যেকোনো অংশের চেয়ে অনেক বেশি তাপ উৎপন্ন করে।"
+            },
+            {
+                question: "কম্পিউটার ব্যবহারে শিশুদের কী শেখানো হচ্ছে?",
+                options: ["দূরে থাকতে", "খুলে ফেলতে", "নিরাপদে ব্যবহার করতে", "ভয় পেতে"],
+                answer: "নিরাপদে ব্যবহার করতে",
+                explanation: "কম্পিউটার একটি প্রয়োজনীয় বৈদ্যুতিক যন্ত্র। তাই দুর্ঘটনা এড়ানোর জন্য শিশুদের এটি কীভাবে নিরাপদে ব্যবহার করতে হয়, তা শেখানো জরুরি।"
+            },
+            {
+                question: "কম্পিউটারের গরম বাতাস কোথা থেকে বের হয়?",
+                options: ["কীবোর্ড থেকে", "USB পোর্টে", "ফ্যান দিয়ে", "মাউস থেকে"],
+                answer: "ফ্যান দিয়ে",
+                explanation: "কুলিং ফ্যান কম্পিউটারের ভেতরের যন্ত্রাংশের গরম বাতাস টেনে কেসিং-এর ছিদ্র দিয়ে বাইরে বের করে দেয়।"
+            },
+            {
+                question: "কম্পিউটারের অভ্যন্তরীণ তাপমাত্রা কেমন?",
+                options: ["বাহিরের মতো", "সবসময় ঠান্ডা", "অনেক বেশি", "অনেক কম"],
+                answer: "অনেক বেশি",
+                explanation: "বৈদ্যুতিক যন্ত্রাংশগুলো চলার কারণে কম্পিউটারের ভেতরে বাইরের পরিবেশের স্বাভাবিক তাপমাত্রার চেয়ে অনেক বেশি তাপমাত্রা তৈরি হয়।"
+            },
+            {
+                question: "এলসিডি মনিটরে ঘষাঘষি করলে কী ক্ষতি হতে পারে?",
+                options: ["বিদ্যুৎ চলে যায়", "পিক্সেল নষ্ট হয়", "শব্দ বন্ধ হয়", "স্ক্রিন বড় হয়"],
+                answer: "পিক্সেল নষ্ট হয়",
+                explanation: "এলসিডি স্ক্রিন অনেকগুলো ক্ষুদ্র ক্ষুদ্র পিক্সেল দিয়ে তৈরি। জোরে ঘষা বা চাপ দিলে এই পিক্সেলগুলো স্থায়ীভাবে নষ্ট হয়ে যেতে পারে, ফলে স্ক্রিনে কালো বা রঙিন দাগ পড়ে যায়।"
+            },
+            {
+                question: "সিআরটি মনিটর পরিষ্কার করতে কী ব্যবহার করা যায়?",
+                options: ["সাবান পানি", "গ্লাস ক্লিনার", "তেল", "লবণ পানি"],
+                answer: "গ্লাস ক্লিনার",
+                explanation: "পুরোনো সিআরটি মনিটরের স্ক্রিন কাঁচের তৈরি হওয়ায়, এটি নিরাপদে পরিষ্কার করার জন্য গ্লাস ক্লিনার ব্যবহার করা যায়।"
+            },
+            {
+                question: "গ্লাস ক্লিনারের বিকল্প কী ব্যবহার করা যায়?",
+                options: ["লবণ", "সরিষার তেল", "ভিনেগার ও পানি", "সাবান পানি"],
+                answer: "ভিনেগার ও পানি",
+                explanation: "ভিনেগার একটি প্রাকৃতিক পরিষ্কারক। পানির সাথে সামান্য সাদা ভিনেগার মিশিয়ে নিলে তা গ্লাস ক্লিনারের মতোই স্ক্রিন পরিষ্কার করতে পারে।"
+            },
+            {
+                question: "পানি বা পানীয় কম্পিউটারের ওপর পড়লে কী হয়?",
+                options: ["ঠান্ডা হয়", "চার্জ বাড়ে", "শর্ট সার্কিট হয়", "কুলিং হয়"],
+                answer: "শর্ট সার্কিট হয়",
+                explanation: "পানি বিদ্যুৎ পরিবাহী। কম্পিউটারের ভেতরের সার্কিটে পানি লাগলে বিদ্যুৎ ভুল পথে প্রবাহিত হয়ে শর্ট সার্কিট তৈরি করে এবং যন্ত্রটি স্থায়ীভাবে নষ্ট হয়ে যেতে পারে।"
+            },
+            {
+                question: "পানীয় পড়ে গেলে প্রথমে কী করা উচিত?",
+                options: ["চালু রাখা", "ফ্যান চালিয়ে শুকানো", "পানি ঢালা", "ব্যাটারি বাড়ানো"],
+                answer: "ফ্যান চালিয়ে শুকানো",
+                explanation: "কম্পিউটারে পানীয় পড়লে সাথে সাথে বিদ্যুৎ সংযোগ বন্ধ করে দেওয়া উচিত। এরপর যন্ত্রটি দ্রুত শুকানোর জন্য ফ্যানের বাতাস ব্যবহার করা যেতে পারে।"
+            },
+            {
+                question: "ধুলোবালি বেশি জমলে কী সমস্যা হয়?",
+                options: ["স্ক্রিন অন্ধকার", "বাতাস চলাচল বন্ধ হয়ে গরম হয়", "কম্পিউটার বন্ধ হয়", "রঙ পরিবর্তন হয়"],
+                answer: "বাতাস চলাচল বন্ধ হয়ে গরম হয়",
+                explanation: "কম্পিউটারের ফ্যান ও বাতাস চলাচলের পথে বেশি ধুলো জমলে বাতাস চলাচল বাধাগ্রস্ত হয়। ফলে যন্ত্রাংশগুলো ঠান্ডা হতে পারে না এবং অতিরিক্ত গরমে নষ্ট হয়ে যায়।"
+            },
+            {
+                question: "কিবোর্ডে কীভাবে পরিষ্কার করা যায়?",
+                options: ["পানিতে ধুয়ে", "প্লাস্টিক দিয়ে ঘষে", "কটন বাড ও শুকনো কাপড় দিয়ে", "তেল দিয়ে মুছে"],
+                answer: "কটন বাড ও শুকনো কাপড় দিয়ে",
+                explanation: "কটন বাড দিয়ে কী-গুলোর ফাঁকে জমে থাকা ময়লা এবং শুকনো নরম কাপড় দিয়ে ওপরের অংশ পরিষ্কার করা নিরাপদ। পানি ব্যবহার করলে কিবোর্ডের ভেতরের সার্কিট নষ্ট হয়ে যাবে।"
+            }
+        ];
+
+        // --- ক্লাস টেস্টের অন্যান্য সেটিংস ---
+        const QUESTIONS_PER_QUIZ = 20; // প্রশ্নের সংখ্যা আপডেট করা হয়েছে
+        const TIME_PER_QUESTION = 20; // সেকেন্ড
+        const FEEDBACK_DELAY_MS = 1500;
+
+        // =========================================================================
+        // ================== নিচের কোডে পরিবর্তনের প্রয়োজন নেই =====================
+        // =========================================================================
+
+        // --- DOM ELEMENTS ---
+        const loginSection = document.getElementById('login-section');
+        const studentRollInput = document.getElementById('student-roll');
+        const pinInput = document.getElementById('pin-input');
+        const loginButton = document.getElementById('login-button');
+        const errorMessage = document.getElementById('error-message');
+        const quizSection = document.getElementById('quiz-section');
+        const questionNumberSpan = document.getElementById('question-number');
+        const totalQuestionsSpan = document.getElementById('total-questions');
+        const questionTextElement = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const currentScoreSpan = document.getElementById('current-score');
+        const feedbackElement = document.getElementById('feedback');
+        const resultSection = document.getElementById('result-section');
+        const participantNameSpan = document.getElementById('participant-name');
+        const participantRollSpan = document.getElementById('participant-roll');
+        const finalScoreSpan = document.getElementById('final-score');
+        const finalTotalSpan = document.getElementById('final-total');
+        const resultMessageElement = document.getElementById('result-message');
+        const submissionStatus = document.getElementById('submission-status');
+        const toggleReviewButton = document.getElementById('toggle-review-button');
+        const answerReviewSection = document.getElementById('answer-review-section');
+        const tabSwitchModal = document.getElementById('tab-switch-modal');
+        const timerSpan = document.getElementById('timer');
+        const progressBar = document.getElementById('progress-bar');
+
+        // --- STATE VARIABLES ---
+        let studentInfo = {};
+        let quizStarted = false;
+        let timerInterval;
+        let submittedAnswers = [];
+        let currentQuizQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // --- FUNCTIONS ---
+        function handleLogin() {
+            const roll = studentRollInput.value.trim();
+            const pin = pinInput.value.trim();
+
+            if (!roll || !pin) {
+                showError("রোল এবং পিন নম্বর দিন।");
+                return;
+            }
+            
+            loginButton.disabled = true;
+            loginButton.textContent = "যাচাই করা হচ্ছে...";
+            errorMessage.classList.add('hidden');
+            
+            const formData = new FormData();
+            formData.append('action', 'verifyPin');
+            formData.append('roll', roll);
+            formData.append('pin', pin);
+
+            fetch(SCRIPT_URL, { method: 'POST', body: formData })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.result === 'success') {
+                        studentInfo = { name: data.name, roll: roll };
+                        startQuiz();
+                    } else {
+                        showError(data.message || "অজানা ত্রুটি।");
+                        loginButton.disabled = false;
+                        loginButton.textContent = "ক্লাস টেস্ট শুরু করো";
+                    }
+                })
+                .catch(err => {
+                    showError("সার্ভারের সাথে সংযোগে সমস্যা হয়েছে।");
+                    loginButton.disabled = false;
+                    loginButton.textContent = "ক্লাস টেস্ট শুরু করো";
+                });
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.remove('hidden');
+        }
+
+        function startQuiz() {
+            loginSection.classList.add('hidden');
+            quizSection.classList.remove('hidden');
+            answerReviewSection.classList.add('hidden');
+            quizStarted = true;
+
+            currentQuizQuestions = allQuestions.sort(() => 0.5 - Math.random()).slice(0, QUESTIONS_PER_QUIZ);
+            totalQuestionsSpan.textContent = currentQuizQuestions.length;
+            currentQuestionIndex = 0;
+            score = 0;
+            submittedAnswers = [];
+            currentScoreSpan.textContent = score;
+            
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            let timeLeft = TIME_PER_QUESTION;
+            timerSpan.textContent = timeLeft;
+            progressBar.style.width = '100%';
+            progressBar.style.backgroundColor = '#00d2ff';
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerSpan.textContent = timeLeft;
+                const percentage = (timeLeft / TIME_PER_QUESTION) * 100;
+                progressBar.style.width = `${percentage}%`;
+
+                if (percentage < 50) progressBar.style.backgroundColor = '#f59e0b';
+                if (percentage < 25) progressBar.style.backgroundColor = '#ef4444';
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleAnswer(null, "No Answer (Time Out)", currentQuizQuestions[currentQuestionIndex].answer, currentQuizQuestions[currentQuestionIndex].explanation);
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= currentQuizQuestions.length) {
+                showResult();
+                return;
+            }
+
+            const questionData = currentQuizQuestions[currentQuestionIndex];
+            questionNumberSpan.textContent = currentQuestionIndex + 1;
+            questionTextElement.textContent = questionData.question;
+            optionsContainer.innerHTML = '';
+            feedbackElement.classList.add('hidden');
+
+            const shuffledOptions = [...questionData.options].sort(() => 0.5 - Math.random());
+
+            shuffledOptions.forEach(optionText => {
+                const button = document.createElement('button');
+                button.classList.add('option-button');
+                button.textContent = optionText;
+                button.addEventListener('click', () => handleAnswer(button, optionText, questionData.answer, questionData.explanation));
+                optionsContainer.appendChild(button);
+            });
+            startTimer();
+        }
+
+        function handleAnswer(button, selectedOptionText, correctOptionText, explanation) {
+            clearInterval(timerInterval);
+            const allOptionButtons = optionsContainer.querySelectorAll('.option-button');
+            allOptionButtons.forEach(btn => btn.classList.add('disabled'));
+
+            submittedAnswers.push({
+                question: currentQuizQuestions[currentQuestionIndex].question,
+                userAnswer: selectedOptionText,
+                correctAnswer: correctOptionText,
+                explanation: explanation
+            });
+
+            if (selectedOptionText === correctOptionText) {
+                score++;
+                currentScoreSpan.textContent = score;
+                if(button) button.classList.add('correct');
+                feedbackElement.textContent = "সঠিক উত্তর!";
+                feedbackElement.style.color = '#10B981';
+            } else {
+                if(button) button.classList.add('incorrect');
+                feedbackElement.textContent = `ভুল। সঠিক উত্তর: ${correctOptionText}`;
+                feedbackElement.style.color = '#EF4444';
+            }
+            feedbackElement.classList.remove('hidden');
+
+            allOptionButtons.forEach(btn => {
+                if (btn.textContent === correctOptionText) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, FEEDBACK_DELAY_MS);
+        }
+
+        function showResult() {
+            quizStarted = false;
+            quizSection.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+
+            participantNameSpan.textContent = studentInfo.name;
+            participantRollSpan.textContent = studentInfo.roll;
+
+            finalScoreSpan.textContent = score;
+            finalTotalSpan.textContent = currentQuizQuestions.length;
+
+            if (score === currentQuizQuestions.length) {
+                resultMessageElement.textContent = "অসাধারণ! তুমি সব প্রশ্নের সঠিক উত্তর দিয়েছো!";
+            } else if (score >= currentQuizQuestions.length / 2) {
+                resultMessageElement.textContent = "খুব ভালো করেছো!";
+            } else {
+                resultMessageElement.textContent = "আরও অনুশীলন প্রয়োজন।";
+            }
+            
+            displayAnswerReview();
+            sendDataToGoogleSheet();
+        }
+
+        function displayAnswerReview() {
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = ''; 
+            submittedAnswers.forEach((result, index) => {
+                const isCorrect = result.userAnswer === result.correctAnswer;
+                const reviewBlock = document.createElement('div');
+                reviewBlock.className = 'card mb-4 p-4 border-l-4 ' + (isCorrect ? 'border-green-500' : 'border-red-500');
+                reviewBlock.innerHTML = `
+                    <p class="font-bold text-lg">${index + 1}. ${result.question}</p>
+                    <p class="mt-2 ${isCorrect ? 'text-green-400' : 'text-red-400'}">
+                        <strong>তোমার উত্তর:</strong> ${result.userAnswer} ${isCorrect ? '✔' : '❌'}
+                    </p>
+                    ${!isCorrect ? `<p class="mt-1 text-green-400"><strong>সঠিক উত্তর:</strong> ${result.correctAnswer}</p>` : ''}
+                    <p class="mt-2 text-gray-300">
+                        <strong>ব্যাখ্যা:</strong> ${result.explanation}
+                    </p>
+                `;
+                reviewContainer.appendChild(reviewBlock);
+            });
+        }
+
+        function sendDataToGoogleSheet() {
+            if (!SCRIPT_URL) {
+                submissionStatus.textContent = 'ত্রুটি: গুগল শিট URL সেট করা হয়নি।';
+                submissionStatus.style.color = 'red';
+                return;
+            }
+            submissionStatus.textContent = 'ফলাফল জমা দেওয়া হচ্ছে...';
+            submissionStatus.style.color = 'orange';
+            const formData = new FormData();
+            formData.append('action', 'submitResult');
+            formData.append('studentName', studentInfo.name);
+            formData.append('studentRoll', studentInfo.roll);
+            formData.append('totalScore', `${score} / ${currentQuizQuestions.length}`);
+            formData.append('quizResultsJSON', JSON.stringify(submittedAnswers));
+            fetch(SCRIPT_URL, { method: 'POST', body: formData })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.result === 'success') {
+                        submissionStatus.textContent = 'তোমার ফলাফল সফলভাবে জমা হয়েছে।';
+                        submissionStatus.style.color = '#10B981';
+                    } else { throw new Error(data.error); }
+                })
+                .catch(error => {
+                    submissionStatus.textContent = 'দুঃখিত, ফলাফল জমা দেওয়া যায়নি।';
+                    submissionStatus.style.color = '#EF4444';
+                });
+        }
+
+        function showTabSwitchWarning() {
+            if(quizStarted) {
+                quizStarted = false;
+                clearInterval(timerInterval);
+                quizSection.classList.add('hidden');
+                tabSwitchModal.classList.remove('hidden');
+            }
+        }
+
+        // --- EVENT LISTENERS ---
+        loginButton.addEventListener('click', handleLogin);
+        pinInput.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') {
+                handleLogin();
+            }
+        });
+        toggleReviewButton.addEventListener('click', () => {
+            answerReviewSection.classList.toggle('hidden');
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                showTabSwitchWarning();
+            }
+        });
+    </script>
+</body>
+</html>
